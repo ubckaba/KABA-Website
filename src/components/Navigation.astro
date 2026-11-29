@@ -11,10 +11,16 @@ const { currentPath } = Astro.props as Props;
 const defaultStyle = "bg-red border-x-1 md:border-x-2 border-x-1 md:border-t-2 border-black rounded-t-[20px] w-50 text-black font-acme text-base py-2 mt-3 hover:mt-1 hover:bg-light-red transition-all duration-200" as string;
 const focusStyle = "bg-light-red border-x-1 md:border-x-2 border-x-1 md:border-t-2 border-black rounded-t-[20px] w-50 text-black font-acme text-base py-2 mt-1" as string;
 
-const home = currentPath === "/" ? focusStyle : defaultStyle;
-const kabamilya = currentPath === "/kabamilya" ? focusStyle : defaultStyle;
-const kabaAlbum = currentPath === "/kaba-album" ? focusStyle : defaultStyle;
-const kabatalks = currentPath === "/kabatalks" ? focusStyle : defaultStyle;
+const normalize = (p: string) => p.replace(/\/+$/, "") || "/";
+const current = normalize(currentPath);
+
+const styleFor = (href: string) =>
+  current === normalize(href) ? focusStyle : defaultStyle;
+
+const home = styleFor("/");
+const kabamilya = styleFor("/kabamilya");
+const kabaAlbum = styleFor("/kaba-album");
+const kabatalks = styleFor("/kabatalks");
 ---
 
 <div id="nav-bar"
