@@ -7,7 +7,7 @@
 - [x] Optimize image loading **(Carlo)**
 - [x] Optimize fast image transfer **(Carlo)**
 - [ ] Add documentation to GitHub repo and internal documents **(Alexi)**
-- [ ] Fix nav bar focus style bug **(Carlo)**
+- [x] Fix nav bar focus style bug **(Carlo)**
 - [ ] Revamp landing page **(Alexi)**
 
 
